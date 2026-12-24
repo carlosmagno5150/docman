@@ -1,0 +1,6 @@
+@DocmanApi_HostAddress = http://localhost:5239
+
+GET {{DocmanApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
