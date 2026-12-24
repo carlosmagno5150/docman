@@ -36,7 +36,10 @@ public sealed class AuthController(
             throw new ApiException(StatusCodes.Status409Conflict, "Duplicate email.", "An active user with this email already exists.");
         }
 
-        var user = new User(request.Name, email, string.Empty);
+        var hasExistingUsers = await db.Users.IgnoreQueryFilters()
+            .AnyAsync(cancellationToken);
+        var role = UserRegistrationRules.RoleFor(hasExistingUsers);
+        var user = new User(request.Name, email, string.Empty, role);
         user.SetPasswordHash(passwordHasher.HashPassword(user, request.Password));
         db.Users.Add(user);
         await db.SaveChangesAsync(cancellationToken);

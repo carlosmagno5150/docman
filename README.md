@@ -20,11 +20,9 @@ inicialização. A API disponibiliza `GET /health` e o documento OpenAPI em
 
 ## Configuração
 
-As seções `ConnectionStrings`, `Jwt`, `Storage`, `Upload` e `AdministratorSeed`
-podem ser definidas por `appsettings`, variáveis de ambiente ou outro provider
-de configuração. Em produção, defina `Jwt__Key` com pelo menos 32 bytes e
-forneça as credenciais de `AdministratorSeed` por variáveis de ambiente, nunca
-por arquivo versionado.
+As seções `ConnectionStrings`, `Jwt`, `Storage` e `Upload` podem ser definidas
+por `appsettings`, variáveis de ambiente ou outro provider de configuração. Em
+produção, defina `Jwt__Key` com pelo menos 32 bytes.
 
 ## Migrations
 
@@ -38,7 +36,8 @@ A migration inicial já está versionada em
 
 ## Autenticação
 
-1. Use `POST /api/auth/register` para criar um usuário regular.
+1. Use `POST /api/auth/register` para criar o primeiro usuário administrador.
+   Os usuários registrados posteriormente recebem o papel regular.
 2. Use `POST /api/auth/login` para obter um JWT.
 3. Envie `Authorization: Bearer <token>` nos demais endpoints.
 

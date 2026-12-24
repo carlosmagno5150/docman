@@ -1,6 +1,7 @@
 using DocmanApi.Domain;
 using DocmanApi.Features.Categories;
 using DocmanApi.Features.Documents;
+using DocmanApi.Features.Authentication;
 
 namespace DocmanTests;
 
@@ -63,6 +64,27 @@ public sealed class DomainRulesTests
         Assert.Equal(UserRole.User, user.Role);
         Assert.True(user.IsActive);
         Assert.False(user.IsDeleted);
+    }
+
+    [Fact]
+    public void FirstRegisteredUserBecomesAdministrator()
+    {
+        Assert.Equal(UserRole.Administrator, UserRegistrationRules.RoleFor(false));
+    }
+
+    [Fact]
+    public void SubsequentRegisteredUsersRemainRegularUsers()
+    {
+        Assert.Equal(UserRole.User, UserRegistrationRules.RoleFor(true));
+    }
+
+    [Fact]
+    public async Task RegistrationValidatorRejectsMissingRequiredFields()
+    {
+        var result = await new RegisterRequestValidator()
+            .ValidateAsync(new RegisterRequest("", "", ""));
+
+        Assert.False(result.IsValid);
     }
 
     [Fact]
