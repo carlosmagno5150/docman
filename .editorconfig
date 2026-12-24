@@ -1,0 +1,22 @@
+root = true
+
+[*.cs]
+charset = utf-8
+indent_style = space
+indent_size = 4
+end_of_line = lf
+insert_final_newline = true
+dotnet_sort_system_directives_first = true
+dotnet_style_qualification_for_field = false:suggestion
+dotnet_style_qualification_for_property = false:suggestion
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:warning
+dotnet_diagnostic.IDE0005.severity = warning
+
+[*.{csproj,props,targets,json,md}]
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+
+[src/DocmanApi/Infrastructure/Migrations/*.cs]
+charset = utf-8-bom
+end_of_line = crlf
