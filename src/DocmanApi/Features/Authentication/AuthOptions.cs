@@ -8,11 +8,3 @@ public sealed class JwtOptions
     public string Issuer { get; set; } = "Docman";
     public string Audience { get; set; } = "DocmanApi";
 }
-
-public sealed class AdministratorSeedOptions
-{
-    public const string SectionName = "AdministratorSeed";
-    public string Name { get; set; } = string.Empty;
-    public string Email { get; set; } = string.Empty;
-    public string Password { get; set; } = string.Empty;
-}

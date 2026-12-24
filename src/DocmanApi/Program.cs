@@ -24,8 +24,6 @@ builder.Services.AddOptions<JwtOptions>()
     .ValidateOnStart();
 builder.Services.Configure<StorageOptions>(builder.Configuration.GetSection(StorageOptions.SectionName));
 builder.Services.Configure<UploadOptions>(builder.Configuration.GetSection(UploadOptions.SectionName));
-builder.Services.Configure<AdministratorSeedOptions>(
-    builder.Configuration.GetSection(AdministratorSeedOptions.SectionName));
 
 builder.Services.AddScoped<DbInitializer>();
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
