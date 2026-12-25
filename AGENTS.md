@@ -1,6 +1,7 @@
 # Agent instructions
 
 - Target framework is .NET 10; use `Docman.slnx` for solution-wide commands.
+- Never add, install, or upgrade any NuGet package or other library/dependency without consulting the user first; propose the package and wait for explicit approval before changing project files or running install commands.
 - Run `dotnet restore` before the first build in a fresh checkout, then verify with `dotnet build Docman.slnx` and `dotnet test Docman.slnx`.
 - The only test project is `tests/DocmanTests`; focus it with `dotnet test tests/DocmanTests --filter "FullyQualifiedName~DomainRulesTests"`.
 - `Directory.Build.props` enables nullable, latest-recommended analysis, code-style checks, and treats warnings as errors (except the explicitly listed NU1902/NU1903 warnings).
